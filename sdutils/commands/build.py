@@ -230,6 +230,9 @@ class ModBuilder:
         Generates a unique SHA256 hash representing the current state of
         the mod and all its dependencies.
         """
+        if len(dependencies) == 0:
+            return self.commit_hash
+
         hashes = [dep.commit_hash.__str__() for dep in dependencies]
         hashes.append(self.commit_hash.__str__())
         hashes.sort()
